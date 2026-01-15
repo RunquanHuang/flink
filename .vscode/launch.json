@@ -1,0 +1,1244 @@
+{
+    // 使用 IntelliSense 了解相关属性。 
+    // 悬停以查看现有属性的描述。
+    // 欲了解更多信息，请访问: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        },
+        {
+            "type": "java",
+            "name": "AvroExternalJarProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.formats.avro.testjar.AvroExternalJarProgram",
+            "projectName": "flink-avro"
+        },
+        {
+            "type": "java",
+            "name": "BatchSQLTestProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.sql.tests.BatchSQLTestProgram",
+            "projectName": "flink-batch-sql-test"
+        },
+        {
+            "type": "java",
+            "name": "LicenseChecker",
+            "request": "launch",
+            "mainClass": "org.apache.flink.tools.ci.licensecheck.LicenseChecker",
+            "projectName": "flink-ci-tools"
+        },
+        {
+            "type": "java",
+            "name": "ShadeOptionalChecker",
+            "request": "launch",
+            "mainClass": "org.apache.flink.tools.ci.optional.ShadeOptionalChecker",
+            "projectName": "flink-ci-tools"
+        },
+        {
+            "type": "java",
+            "name": "ScalaSuffixChecker",
+            "request": "launch",
+            "mainClass": "org.apache.flink.tools.ci.suffixcheck.ScalaSuffixChecker",
+            "projectName": "flink-ci-tools"
+        },
+        {
+            "type": "java",
+            "name": "PeriodicStreamingJob",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.tests.PeriodicStreamingJob",
+            "projectName": "flink-cli-test"
+        },
+        {
+            "type": "java",
+            "name": "TestUserClassLoaderJob",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.testjar.TestUserClassLoaderJob",
+            "projectName": "flink-clients-test-utils"
+        },
+        {
+            "type": "java",
+            "name": "TestUserClassLoaderJobLib",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.testjar.TestUserClassLoaderJobLib",
+            "projectName": "flink-clients-test-utils"
+        },
+        {
+            "projectName": "flink-clients",
+            "type": "java",
+            "name": "CliFrontend",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.cli.CliFrontend",
+            "args": ["run",  
+            "-C",
+            "file:///D:/project/open-source/flink/flink-connectors/flink-connector-files/target/flink-connector-files-1.20.3.jar",
+            "-C",
+            "file:///D:/project/open-source/flink/flink-core/target/flink-core-1.20.3.jar",
+            "D:\\project\\open-source\\flink\\flink-examples\\flink-examples-streaming\\target\\WordCount.jar","--output", "D:\\project\\open-source\\flink\\flink-examples\\flink-examples-batch\\target\\output.txt","--input", "D:\\project\\open-source\\flink\\flink-examples\\flink-examples-batch\\target\\WordCount.csv"],
+            "env": {
+                "FLINK_CONF_DIR": "D:\\software\\flink\\flink-1.20.2-bin-scala_2.12\\flink-1.20.2\\conf"
+            },
+            "vmArgs": [
+                "--add-opens=java.base/java.util=ALL-UNNAMED"
+            ]
+        },
+        {
+            "type": "java",
+            "name": "CliFrontendITCase$TestingJob",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.cli.CliFrontendITCase$TestingJob",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "ClientTest$TestEager",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.program.ClientTest$TestEager",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "ClientTest$TestEntrypoint",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.program.ClientTest$TestEntrypoint",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "ClientTest$TestGetAccumulator",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.program.ClientTest$TestGetAccumulator",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "ClientTest$TestGetAllAccumulator",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.program.ClientTest$TestGetAllAccumulator",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "ClientTest$TestGetJobID",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.program.ClientTest$TestGetJobID",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "ClientTest$TestGetRuntime",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.program.ClientTest$TestGetRuntime",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "ClientTest$TestMultiExecute",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.program.ClientTest$TestMultiExecute",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "ClientTest$TestOptimizerPlan",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.program.ClientTest$TestOptimizerPlan",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "ExecutionPlanCreationTest$TestOptimizerPlan",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.program.ExecutionPlanCreationTest$TestOptimizerPlan",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "OptimizerPlanEnvironmentTest",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.program.OptimizerPlanEnvironmentTest",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "PackagedProgramUtilsPipelineTest$DataSetTestProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.program.PackagedProgramUtilsPipelineTest$DataSetTestProgram",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "PackagedProgramUtilsPipelineTest$DataStreamTestProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.program.PackagedProgramUtilsPipelineTest$DataStreamTestProgram",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "BlockingJob",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.testjar.BlockingJob",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "ErrorHandlingSubmissionJob",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.testjar.ErrorHandlingSubmissionJob",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "FailingJob",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.testjar.FailingJob",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "ForbidConfigurationJob",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.testjar.ForbidConfigurationJob",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "JobWithExternalDependency",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.testjar.JobWithExternalDependency",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "MultiExecuteJob",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.testjar.MultiExecuteJob",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "TestJob",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.testjar.TestJob",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "TestAvroConsumerConfluent",
+            "request": "launch",
+            "mainClass": "org.apache.flink.schema.registry.test.TestAvroConsumerConfluent",
+            "projectName": "flink-confluent-schema-registry"
+        },
+        {
+            "type": "java",
+            "name": "StandaloneApplicationClusterEntryPoint",
+            "request": "launch",
+            "mainClass": "org.apache.flink.container.entrypoint.StandaloneApplicationClusterEntryPoint",
+            "projectName": "flink-container"
+        },
+        {
+            "type": "java",
+            "name": "TupleGenerator",
+            "request": "launch",
+            "mainClass": "org.apache.flink.api.java.tuple.TupleGenerator",
+            "projectName": "flink-core"
+        },
+        {
+            "type": "java",
+            "name": "DataSetAllroundTestProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.batch.tests.DataSetAllroundTestProgram",
+            "projectName": "flink-dataset-allround-test"
+        },
+        {
+            "type": "java",
+            "name": "DataSetFineGrainedRecoveryTestProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.batch.tests.DataSetFineGrainedRecoveryTestProgram",
+            "projectName": "flink-dataset-fine-grained-recovery-test"
+        },
+        {
+            "type": "java",
+            "name": "DataStreamAllroundTestProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.tests.DataStreamAllroundTestProgram",
+            "projectName": "flink-datastream-allround-test"
+        },
+        {
+            "type": "java",
+            "name": "DistributedCacheViaBlobTestProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.tests.DistributedCacheViaBlobTestProgram",
+            "projectName": "flink-distributed-cache-via-blob-test"
+        },
+        {
+            "type": "java",
+            "name": "ConfigOptionsDocGenerator",
+            "request": "launch",
+            "mainClass": "org.apache.flink.docs.configuration.ConfigOptionsDocGenerator",
+            "projectName": "flink-docs"
+        },
+        {
+            "type": "java",
+            "name": "RuntimeOpenApiSpecGenerator",
+            "request": "launch",
+            "mainClass": "org.apache.flink.docs.rest.RuntimeOpenApiSpecGenerator",
+            "projectName": "flink-docs"
+        },
+        {
+            "type": "java",
+            "name": "RuntimeRestAPIDocGenerator",
+            "request": "launch",
+            "mainClass": "org.apache.flink.docs.rest.RuntimeRestAPIDocGenerator",
+            "projectName": "flink-docs"
+        },
+        {
+            "type": "java",
+            "name": "SqlGatewayOpenApiSpecGenerator",
+            "request": "launch",
+            "mainClass": "org.apache.flink.docs.rest.SqlGatewayOpenApiSpecGenerator",
+            "projectName": "flink-docs"
+        },
+        {
+            "type": "java",
+            "name": "SqlGatewayRestAPIDocGenerator",
+            "request": "launch",
+            "mainClass": "org.apache.flink.docs.rest.SqlGatewayRestAPIDocGenerator",
+            "projectName": "flink-docs"
+        },
+        {
+            "type": "java",
+            "name": "FlinkDriverExample",
+            "request": "launch",
+            "mainClass": "org.apache.flink.table.jdbc.driver.tests.FlinkDriverExample",
+            "projectName": "flink-end-to-end-tests-jdbc-driver"
+        },
+        {
+            "type": "java",
+            "name": "JavaJob",
+            "request": "launch",
+            "mainClass": "org.apache.flink.tests.scala.JavaJob",
+            "projectName": "flink-end-to-end-tests-scala"
+        },
+        {
+            "type": "java",
+            "name": "JavaJobWithKryoSerializer",
+            "request": "launch",
+            "mainClass": "org.apache.flink.tests.scala.JavaJobWithKryoSerializer",
+            "projectName": "flink-end-to-end-tests-scala"
+        },
+        {
+            "type": "java",
+            "name": "AsyncScalarFunctionExample",
+            "request": "launch",
+            "mainClass": "org.apache.flink.table.test.async.AsyncScalarFunctionExample",
+            "projectName": "flink-end-to-end-tests-table-api"
+        },
+        {
+            "type": "java",
+            "name": "KMeans",
+            "request": "launch",
+            "mainClass": "org.apache.flink.examples.java.clustering.KMeans",
+            "projectName": "flink-examples-batch"
+        },
+        {
+            "type": "java",
+            "name": "KMeansDataGenerator",
+            "request": "launch",
+            "mainClass": "org.apache.flink.examples.java.clustering.util.KMeansDataGenerator",
+            "projectName": "flink-examples-batch"
+        },
+        {
+            "type": "java",
+            "name": "DistCp",
+            "request": "launch",
+            "mainClass": "org.apache.flink.examples.java.distcp.DistCp",
+            "projectName": "flink-examples-batch"
+        },
+        {
+            "type": "java",
+            "name": "ConnectedComponents",
+            "request": "launch",
+            "mainClass": "org.apache.flink.examples.java.graph.ConnectedComponents",
+            "projectName": "flink-examples-batch"
+        },
+        {
+            "type": "java",
+            "name": "EnumTriangles",
+            "request": "launch",
+            "mainClass": "org.apache.flink.examples.java.graph.EnumTriangles",
+            "projectName": "flink-examples-batch"
+        },
+        {
+            "type": "java",
+            "name": "PageRank",
+            "request": "launch",
+            "mainClass": "org.apache.flink.examples.java.graph.PageRank",
+            "projectName": "flink-examples-batch"
+        },
+        {
+            "type": "java",
+            "name": "TransitiveClosureNaive",
+            "request": "launch",
+            "mainClass": "org.apache.flink.examples.java.graph.TransitiveClosureNaive",
+            "projectName": "flink-examples-batch"
+        },
+        {
+            "type": "java",
+            "name": "CollectionExecutionExample",
+            "request": "launch",
+            "mainClass": "org.apache.flink.examples.java.misc.CollectionExecutionExample",
+            "projectName": "flink-examples-batch"
+        },
+        {
+            "type": "java",
+            "name": "PiEstimation",
+            "request": "launch",
+            "mainClass": "org.apache.flink.examples.java.misc.PiEstimation",
+            "projectName": "flink-examples-batch"
+        },
+        {
+            "type": "java",
+            "name": "EmptyFieldsCountAccumulator",
+            "request": "launch",
+            "mainClass": "org.apache.flink.examples.java.relational.EmptyFieldsCountAccumulator",
+            "projectName": "flink-examples-batch"
+        },
+        {
+            "type": "java",
+            "name": "TPCHQuery10",
+            "request": "launch",
+            "mainClass": "org.apache.flink.examples.java.relational.TPCHQuery10",
+            "projectName": "flink-examples-batch"
+        },
+        {
+            "type": "java",
+            "name": "TPCHQuery3",
+            "request": "launch",
+            "mainClass": "org.apache.flink.examples.java.relational.TPCHQuery3",
+            "projectName": "flink-examples-batch"
+        },
+        {
+            "type": "java",
+            "name": "WebLogAnalysis",
+            "request": "launch",
+            "mainClass": "org.apache.flink.examples.java.relational.WebLogAnalysis",
+            "projectName": "flink-examples-batch"
+        },
+        {
+            "type": "java",
+            "name": "WebLogDataGenerator",
+            "request": "launch",
+            "mainClass": "org.apache.flink.examples.java.relational.util.WebLogDataGenerator",
+            "projectName": "flink-examples-batch"
+        },
+        {
+            "type": "java",
+            "name": "WordCount",
+            "request": "launch",
+            "mainClass": "org.apache.flink.examples.java.wordcount.WordCount",
+            "projectName": "flink-examples-batch"
+        },
+        {
+            "type": "java",
+            "name": "WordCountPojo",
+            "request": "launch",
+            "mainClass": "org.apache.flink.examples.java.wordcount.WordCountPojo",
+            "projectName": "flink-examples-batch"
+        },
+        {
+            "type": "java",
+            "name": "AsyncIOExample",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.examples.async.AsyncIOExample",
+            "projectName": "flink-examples-streaming"
+        },
+        {
+            "type": "java",
+            "name": "DataGenerator",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.examples.datagen.DataGenerator",
+            "projectName": "flink-examples-streaming"
+        },
+        {
+            "type": "java",
+            "name": "DataGeneratorPerCheckpoint",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.examples.datagen.DataGeneratorPerCheckpoint",
+            "projectName": "flink-examples-streaming"
+        },
+        {
+            "type": "java",
+            "name": "MatrixVectorMul",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.examples.gpu.MatrixVectorMul",
+            "projectName": "flink-examples-streaming"
+        },
+        {
+            "type": "java",
+            "name": "IterateExample",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.examples.iteration.IterateExample",
+            "projectName": "flink-examples-streaming"
+        },
+        {
+            "type": "java",
+            "name": "WindowJoin",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.examples.join.WindowJoin",
+            "projectName": "flink-examples-streaming"
+        },
+        {
+            "type": "java",
+            "name": "SideOutputExample",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.examples.sideoutput.SideOutputExample",
+            "projectName": "flink-examples-streaming"
+        },
+        {
+            "type": "java",
+            "name": "SocketWindowWordCount",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.examples.socket.SocketWindowWordCount",
+            "projectName": "flink-examples-streaming"
+        },
+        {
+            "type": "java",
+            "name": "KafkaEventsGeneratorJob",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.examples.statemachine.KafkaEventsGeneratorJob",
+            "projectName": "flink-examples-streaming"
+        },
+        {
+            "type": "java",
+            "name": "StateMachineExample",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.examples.statemachine.StateMachineExample",
+            "projectName": "flink-examples-streaming"
+        },
+        {
+            "type": "java",
+            "name": "KafkaStandaloneGenerator",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.examples.statemachine.kafka.KafkaStandaloneGenerator",
+            "projectName": "flink-examples-streaming"
+        },
+        {
+            "type": "java",
+            "name": "GroupedProcessingTimeWindowExample",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.examples.windowing.GroupedProcessingTimeWindowExample",
+            "projectName": "flink-examples-streaming"
+        },
+        {
+            "type": "java",
+            "name": "SessionWindowing",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.examples.windowing.SessionWindowing",
+            "projectName": "flink-examples-streaming"
+        },
+        {
+            "type": "java",
+            "name": "TopSpeedWindowing",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.examples.windowing.TopSpeedWindowing",
+            "projectName": "flink-examples-streaming"
+        },
+        {
+            "type": "java",
+            "name": "WindowWordCount",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.examples.windowing.WindowWordCount",
+            "projectName": "flink-examples-streaming"
+        },
+        {
+            "type": "java",
+            "name": "WordCount(1)",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.examples.wordcount.WordCount",
+            "projectName": "flink-examples-streaming"
+        },
+        {
+            "type": "java",
+            "name": "GettingStartedExample",
+            "request": "launch",
+            "mainClass": "org.apache.flink.table.examples.java.basics.GettingStartedExample",
+            "projectName": "flink-examples-table_"
+        },
+        {
+            "type": "java",
+            "name": "StreamSQLExample",
+            "request": "launch",
+            "mainClass": "org.apache.flink.table.examples.java.basics.StreamSQLExample",
+            "projectName": "flink-examples-table_"
+        },
+        {
+            "type": "java",
+            "name": "StreamWindowSQLExample",
+            "request": "launch",
+            "mainClass": "org.apache.flink.table.examples.java.basics.StreamWindowSQLExample",
+            "projectName": "flink-examples-table_"
+        },
+        {
+            "type": "java",
+            "name": "TemporalJoinSQLExample",
+            "request": "launch",
+            "mainClass": "org.apache.flink.table.examples.java.basics.TemporalJoinSQLExample",
+            "projectName": "flink-examples-table_"
+        },
+        {
+            "type": "java",
+            "name": "UpdatingTopCityExample",
+            "request": "launch",
+            "mainClass": "org.apache.flink.table.examples.java.basics.UpdatingTopCityExample",
+            "projectName": "flink-examples-table_"
+        },
+        {
+            "type": "java",
+            "name": "WordCountSQLExample",
+            "request": "launch",
+            "mainClass": "org.apache.flink.table.examples.java.basics.WordCountSQLExample",
+            "projectName": "flink-examples-table_"
+        },
+        {
+            "type": "java",
+            "name": "ChangelogSocketExample",
+            "request": "launch",
+            "mainClass": "org.apache.flink.table.examples.java.connectors.ChangelogSocketExample",
+            "projectName": "flink-examples-table_"
+        },
+        {
+            "type": "java",
+            "name": "AdvancedFunctionsExample",
+            "request": "launch",
+            "mainClass": "org.apache.flink.table.examples.java.functions.AdvancedFunctionsExample",
+            "projectName": "flink-examples-table_"
+        },
+        {
+            "type": "java",
+            "name": "FailureEnricherTestProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.tests.FailureEnricherTestProgram",
+            "projectName": "flink-failure-enricher-test"
+        },
+        {
+            "type": "java",
+            "name": "FileSinkProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.connector.file.sink.FileSinkProgram",
+            "projectName": "flink-file-sink-test"
+        },
+        {
+            "type": "java",
+            "name": "HadoopMapredCompatWordCount",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.hadoopcompatibility.mapred.example.HadoopMapredCompatWordCount",
+            "projectName": "flink-hadoop-compatibility"
+        },
+        {
+            "type": "java",
+            "name": "WordCount(2)",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.hadoopcompatibility.mapreduce.example.WordCount",
+            "projectName": "flink-hadoop-compatibility"
+        },
+        {
+            "type": "java",
+            "name": "HeavyDeploymentStressTestProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.deployment.HeavyDeploymentStressTestProgram",
+            "projectName": "flink-heavy-deployment-stress-test"
+        },
+        {
+            "type": "java",
+            "name": "HighParallelismIterationsTestProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.batch.HighParallelismIterationsTestProgram",
+            "projectName": "flink-high-parallelism-iterations-test"
+        },
+        {
+            "type": "java",
+            "name": "TupleGenerator(1)",
+            "request": "launch",
+            "mainClass": "org.apache.flink.api.java.tuple.TupleGenerator",
+            "projectName": "flink-java"
+        },
+        {
+            "type": "java",
+            "name": "KubernetesSessionCli",
+            "request": "launch",
+            "mainClass": "org.apache.flink.kubernetes.cli.KubernetesSessionCli",
+            "projectName": "flink-kubernetes"
+        },
+        {
+            "type": "java",
+            "name": "KubernetesApplicationClusterEntrypoint",
+            "request": "launch",
+            "mainClass": "org.apache.flink.kubernetes.entrypoint.KubernetesApplicationClusterEntrypoint",
+            "projectName": "flink-kubernetes"
+        },
+        {
+            "type": "java",
+            "name": "KubernetesSessionClusterEntrypoint",
+            "request": "launch",
+            "mainClass": "org.apache.flink.kubernetes.entrypoint.KubernetesSessionClusterEntrypoint",
+            "projectName": "flink-kubernetes"
+        },
+        {
+            "type": "java",
+            "name": "KubernetesTaskExecutorRunner",
+            "request": "launch",
+            "mainClass": "org.apache.flink.kubernetes.taskmanager.KubernetesTaskExecutorRunner",
+            "projectName": "flink-kubernetes"
+        },
+        {
+            "type": "java",
+            "name": "StickyAllocationAndLocalRecoveryTestJob",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.tests.StickyAllocationAndLocalRecoveryTestJob",
+            "projectName": "flink-local-recovery-and-allocation-test"
+        },
+        {
+            "type": "java",
+            "name": "MigrationTestsSnapshotGenerator",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.migration.MigrationTestsSnapshotGenerator",
+            "projectName": "flink-migration-test-utils"
+        },
+        {
+            "type": "java",
+            "name": "NettyShuffleMemoryControlTestProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.tests.NettyShuffleMemoryControlTestProgram",
+            "projectName": "flink-netty-shuffle-memory-control-test"
+        },
+        {
+            "type": "java",
+            "name": "ClassLoaderTestProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.tests.ClassLoaderTestProgram",
+            "projectName": "flink-parent-child-classloading-test-program"
+        },
+        {
+            "type": "java",
+            "name": "BatchPythonUdfSqlJob",
+            "request": "launch",
+            "mainClass": "org.apache.flink.python.tests.BatchPythonUdfSqlJob",
+            "projectName": "flink-python-test"
+        },
+        {
+            "type": "java",
+            "name": "StreamPythonUdfSqlJob",
+            "request": "launch",
+            "mainClass": "org.apache.flink.python.tests.StreamPythonUdfSqlJob",
+            "projectName": "flink-python-test"
+        },
+        {
+            "type": "java",
+            "name": "TestJob(1)",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.cli.TestJob",
+            "projectName": "flink-python"
+        },
+        {
+            "type": "java",
+            "name": "PythonDriver",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.python.PythonDriver",
+            "projectName": "flink-python"
+        },
+        {
+            "type": "java",
+            "name": "PythonFunctionFactoryTest",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.python.PythonFunctionFactoryTest",
+            "projectName": "flink-python"
+        },
+        {
+            "type": "java",
+            "name": "PythonGatewayServer",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.python.PythonGatewayServer",
+            "projectName": "flink-python"
+        },
+        {
+            "type": "java",
+            "name": "PythonShellParser",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.python.PythonShellParser",
+            "projectName": "flink-python"
+        },
+        {
+            "type": "java",
+            "name": "QsStateClient",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.tests.queryablestate.QsStateClient",
+            "projectName": "flink-queryable-state-test"
+        },
+        {
+            "type": "java",
+            "name": "QsStateProducer",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.tests.queryablestate.QsStateProducer",
+            "projectName": "flink-queryable-state-test"
+        },
+        {
+            "type": "java",
+            "name": "QuickstartExample",
+            "request": "launch",
+            "mainClass": "org.apache.flink.quickstarts.test.QuickstartExample",
+            "projectName": "flink-quickstart-test"
+        },
+        {
+            "type": "java",
+            "name": "RocksDBStateMemoryControlTestProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.tests.RocksDBStateMemoryControlTestProgram",
+            "projectName": "flink-rocksdb-state-memory-control-test"
+        },
+        {
+            "type": "java",
+            "name": "EagerSinkProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.webmonitor.handlers.utils.EagerSinkProgram",
+            "projectName": "flink-runtime-web"
+        },
+        {
+            "type": "java",
+            "name": "OutputTestProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.webmonitor.handlers.utils.OutputTestProgram",
+            "projectName": "flink-runtime-web"
+        },
+        {
+            "type": "java",
+            "name": "TestProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.webmonitor.handlers.utils.TestProgram",
+            "projectName": "flink-runtime-web"
+        },
+        {
+            "type": "java",
+            "name": "HistoryServer",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.webmonitor.history.HistoryServer",
+            "projectName": "flink-runtime-web"
+        },
+        {
+            "type": "java",
+            "name": "ParameterProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.webmonitor.testutils.ParameterProgram",
+            "projectName": "flink-runtime-web"
+        },
+        {
+            "type": "java",
+            "name": "ClusterUncaughtExceptionHandlerITCase$ClusterTestingEntrypoint",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.entrypoint.ClusterUncaughtExceptionHandlerITCase$ClusterTestingEntrypoint",
+            "projectName": "flink-runtime"
+        },
+        {
+            "type": "java",
+            "name": "StandaloneSessionClusterEntrypoint",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.entrypoint.StandaloneSessionClusterEntrypoint",
+            "projectName": "flink-runtime"
+        },
+        {
+            "type": "java",
+            "name": "FileChannelManagerImplTest$FileChannelManagerCleanupRunner",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.io.disk.FileChannelManagerImplTest$FileChannelManagerCleanupRunner",
+            "projectName": "flink-runtime"
+        },
+        {
+            "type": "java",
+            "name": "TaskManagerRunner",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.taskexecutor.TaskManagerRunner",
+            "projectName": "flink-runtime"
+        },
+        {
+            "type": "java",
+            "name": "DispatcherProcess$DispatcherProcessEntryPoint",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.testutils.DispatcherProcess$DispatcherProcessEntryPoint",
+            "projectName": "flink-runtime"
+        },
+        {
+            "type": "java",
+            "name": "TestingClusterEntrypointProcess$TestingClusterEntrypointProcessEntryPoint",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.testutils.TestingClusterEntrypointProcess$TestingClusterEntrypointProcessEntryPoint",
+            "projectName": "flink-runtime"
+        },
+        {
+            "type": "java",
+            "name": "BlockingShutdownTest$BlockingShutdownProcessEntryPoint",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.util.BlockingShutdownTest$BlockingShutdownProcessEntryPoint",
+            "projectName": "flink-runtime"
+        },
+        {
+            "type": "java",
+            "name": "FlinkSecurityManagerITCase$ForcedExitEntryPoint",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.util.FlinkSecurityManagerITCase$ForcedExitEntryPoint",
+            "projectName": "flink-runtime"
+        },
+        {
+            "type": "java",
+            "name": "FlinkSecurityManagerITCase$IgnoredExitEntryPoint",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.util.FlinkSecurityManagerITCase$IgnoredExitEntryPoint",
+            "projectName": "flink-runtime"
+        },
+        {
+            "type": "java",
+            "name": "JvmExitOnFatalErrorTest$ProcessEntryPoint",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.util.JvmExitOnFatalErrorTest$ProcessEntryPoint",
+            "projectName": "flink-runtime"
+        },
+        {
+            "type": "java",
+            "name": "BashJavaUtils",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.util.bash.BashJavaUtils",
+            "projectName": "flink-runtime"
+        },
+        {
+            "type": "java",
+            "name": "FilterWithIndirection",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.util.jartestprogram.FilterWithIndirection",
+            "projectName": "flink-runtime"
+        },
+        {
+            "type": "java",
+            "name": "FilterWithLambda",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.util.jartestprogram.FilterWithLambda",
+            "projectName": "flink-runtime"
+        },
+        {
+            "type": "java",
+            "name": "FilterWithMethodReference",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.util.jartestprogram.FilterWithMethodReference",
+            "projectName": "flink-runtime"
+        },
+        {
+            "type": "java",
+            "name": "WordCountWithAnonymousClass",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.util.jartestprogram.WordCountWithAnonymousClass",
+            "projectName": "flink-runtime"
+        },
+        {
+            "type": "java",
+            "name": "WordCountWithExternalClass",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.util.jartestprogram.WordCountWithExternalClass",
+            "projectName": "flink-runtime"
+        },
+        {
+            "type": "java",
+            "name": "WordCountWithExternalClass2",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.util.jartestprogram.WordCountWithExternalClass2",
+            "projectName": "flink-runtime"
+        },
+        {
+            "type": "java",
+            "name": "WordCountWithInnerClass",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.util.jartestprogram.WordCountWithInnerClass",
+            "projectName": "flink-runtime"
+        },
+        {
+            "type": "java",
+            "name": "FlinkZooKeeperQuorumPeer",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.zookeeper.FlinkZooKeeperQuorumPeer",
+            "projectName": "flink-runtime"
+        },
+        {
+            "type": "java",
+            "name": "SqlClient",
+            "request": "launch",
+            "mainClass": "org.apache.flink.table.client.SqlClient",
+            "projectName": "flink-sql-client"
+        },
+        {
+            "type": "java",
+            "name": "SqlGateway",
+            "request": "launch",
+            "mainClass": "org.apache.flink.table.gateway.SqlGateway",
+            "projectName": "flink-sql-gateway"
+        },
+        {
+            "type": "java",
+            "name": "StatefulStreamingJob",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.StatefulStreamingJob",
+            "projectName": "flink-state-evolution-test"
+        },
+        {
+            "type": "java",
+            "name": "StreamSQLTestProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.sql.tests.StreamSQLTestProgram",
+            "projectName": "flink-stream-sql-test"
+        },
+        {
+            "type": "java",
+            "name": "DataStreamStateTTLTestProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.tests.DataStreamStateTTLTestProgram",
+            "projectName": "flink-stream-state-ttl-test"
+        },
+        {
+            "type": "java",
+            "name": "StatefulStreamJobUpgradeTestProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.streaming.tests.StatefulStreamJobUpgradeTestProgram",
+            "projectName": "flink-stream-stateful-job-upgrade-test"
+        },
+        {
+            "type": "java",
+            "name": "ExceptionUtilsITCase$DummyClassLoadingProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.util.ExceptionUtilsITCase$DummyClassLoadingProgram",
+            "projectName": "flink-tests"
+        },
+        {
+            "type": "java",
+            "name": "ExceptionUtilsITCase$DummyDirectAllocatingProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.runtime.util.ExceptionUtilsITCase$DummyDirectAllocatingProgram",
+            "projectName": "flink-tests"
+        },
+        {
+            "type": "java",
+            "name": "CheckpointedStreamingProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.classloading.jar.CheckpointedStreamingProgram",
+            "projectName": "flink-tests"
+        },
+        {
+            "type": "java",
+            "name": "CheckpointingCustomKvStateProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.classloading.jar.CheckpointingCustomKvStateProgram",
+            "projectName": "flink-tests"
+        },
+        {
+            "type": "java",
+            "name": "ClassLoadingPolicyProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.classloading.jar.ClassLoadingPolicyProgram",
+            "projectName": "flink-tests"
+        },
+        {
+            "type": "java",
+            "name": "CustomInputSplitProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.classloading.jar.CustomInputSplitProgram",
+            "projectName": "flink-tests"
+        },
+        {
+            "type": "java",
+            "name": "CustomKvStateProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.classloading.jar.CustomKvStateProgram",
+            "projectName": "flink-tests"
+        },
+        {
+            "type": "java",
+            "name": "KMeansForTest",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.classloading.jar.KMeansForTest",
+            "projectName": "flink-tests"
+        },
+        {
+            "type": "java",
+            "name": "StreamingCustomInputSplitProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.classloading.jar.StreamingCustomInputSplitProgram",
+            "projectName": "flink-tests"
+        },
+        {
+            "type": "java",
+            "name": "StreamingProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.classloading.jar.StreamingProgram",
+            "projectName": "flink-tests"
+        },
+        {
+            "type": "java",
+            "name": "UserCodeType",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.classloading.jar.UserCodeType",
+            "projectName": "flink-tests"
+        },
+        {
+            "type": "java",
+            "name": "HashTableRecordWidthCombinations",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.manual.HashTableRecordWidthCombinations",
+            "projectName": "flink-tests"
+        },
+        {
+            "type": "java",
+            "name": "MassiveStringSorting",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.manual.MassiveStringSorting",
+            "projectName": "flink-tests"
+        },
+        {
+            "type": "java",
+            "name": "MassiveStringValueSorting",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.manual.MassiveStringValueSorting",
+            "projectName": "flink-tests"
+        },
+        {
+            "type": "java",
+            "name": "OverwriteObjects",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.manual.OverwriteObjects",
+            "projectName": "flink-tests"
+        },
+        {
+            "type": "java",
+            "name": "ReducePerformance",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.manual.ReducePerformance",
+            "projectName": "flink-tests"
+        },
+        {
+            "type": "java",
+            "name": "StreamingScalabilityAndLatency",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.manual.StreamingScalabilityAndLatency",
+            "projectName": "flink-tests"
+        },
+        {
+            "type": "java",
+            "name": "TaskExecutorProcessEntryPoint",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.recovery.utils.TaskExecutorProcessEntryPoint",
+            "projectName": "flink-tests"
+        },
+        {
+            "type": "java",
+            "name": "NetworkStackThroughputITCase",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.runtime.NetworkStackThroughputITCase",
+            "projectName": "flink-tests"
+        },
+        {
+            "type": "java",
+            "name": "TaskManagerLoadingDynamicPropertiesITCase$TestingTaskManagerRunner",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.runtime.TaskManagerLoadingDynamicPropertiesITCase$TestingTaskManagerRunner",
+            "projectName": "flink-tests"
+        },
+        {
+            "type": "java",
+            "name": "StreamingNoop",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.runtime.entrypoint.StreamingNoop",
+            "projectName": "flink-tests"
+        },
+        {
+            "type": "java",
+            "name": "KeyedJob",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.state.operator.restore.keyed.KeyedJob",
+            "projectName": "flink-tests"
+        },
+        {
+            "type": "java",
+            "name": "NonKeyedJob",
+            "request": "launch",
+            "mainClass": "org.apache.flink.test.state.operator.restore.unkeyed.NonKeyedJob",
+            "projectName": "flink-tests"
+        },
+        {
+            "type": "java",
+            "name": "TpcdsTestProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.table.tpcds.TpcdsTestProgram",
+            "projectName": "flink-tpcds-test"
+        },
+        {
+            "type": "java",
+            "name": "AnswerFormatter",
+            "request": "launch",
+            "mainClass": "org.apache.flink.table.tpcds.utils.AnswerFormatter",
+            "projectName": "flink-tpcds-test"
+        },
+        {
+            "type": "java",
+            "name": "TpcdsResultComparator",
+            "request": "launch",
+            "mainClass": "org.apache.flink.table.tpcds.utils.TpcdsResultComparator",
+            "projectName": "flink-tpcds-test"
+        },
+        {
+            "type": "java",
+            "name": "TpchDataGenerator",
+            "request": "launch",
+            "mainClass": "org.apache.flink.table.tpch.TpchDataGenerator",
+            "projectName": "flink-tpch-test"
+        },
+        {
+            "type": "java",
+            "name": "TpchResultComparator",
+            "request": "launch",
+            "mainClass": "org.apache.flink.table.tpch.TpchResultComparator",
+            "projectName": "flink-tpch-test"
+        },
+        {
+            "type": "java",
+            "name": "YarnTaskExecutorRunner",
+            "request": "launch",
+            "mainClass": "org.apache.flink.yarn.YarnTaskExecutorRunner",
+            "projectName": "flink-yarn"
+        },
+        {
+            "type": "java",
+            "name": "FlinkYarnSessionCli",
+            "request": "launch",
+            "mainClass": "org.apache.flink.yarn.cli.FlinkYarnSessionCli",
+            "projectName": "flink-yarn"
+        },
+        {
+            "type": "java",
+            "name": "YarnApplicationClusterEntryPoint",
+            "request": "launch",
+            "mainClass": "org.apache.flink.yarn.entrypoint.YarnApplicationClusterEntryPoint",
+            "projectName": "flink-yarn"
+        },
+        {
+            "type": "java",
+            "name": "YarnJobClusterEntrypoint",
+            "request": "launch",
+            "mainClass": "org.apache.flink.yarn.entrypoint.YarnJobClusterEntrypoint",
+            "projectName": "flink-yarn"
+        },
+        {
+            "type": "java",
+            "name": "YarnSessionClusterEntrypoint",
+            "request": "launch",
+            "mainClass": "org.apache.flink.yarn.entrypoint.YarnSessionClusterEntrypoint",
+            "projectName": "flink-yarn"
+        }
+    ]
+}

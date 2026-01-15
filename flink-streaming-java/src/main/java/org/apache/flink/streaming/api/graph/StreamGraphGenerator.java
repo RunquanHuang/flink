@@ -292,6 +292,7 @@ public class StreamGraphGenerator {
             if (node.getInEdges().stream()
                     .anyMatch(e -> !e.getPartitioner().isSupportsUnalignedCheckpoint())) {
                 for (StreamEdge edge : node.getInEdges()) {
+                    // TODP:设置非对齐检查点？非对齐检查点并不是所有edge都支持，需要根据edge的partitioner来判断
                     edge.setSupportsUnalignedCheckpoints(false);
                 }
             }

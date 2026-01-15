@@ -1,0 +1,166 @@
+{
+    // 使用 IntelliSense 了解相关属性。 
+    // 悬停以查看现有属性的描述。
+    // 欲了解更多信息，请访问: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        },
+        {
+            "type": "java",
+            "name": "CliFrontend",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.cli.CliFrontend",
+            "args": ["run", "D:\\software\\flink\\flink-1.20.2-bin-scala_2.12\\flink-1.20.2\\examples\\streaming\\WordCount.jar","--output", "D:\\software\\flink\\flink-1.20.2-bin-scala_2.12\\flink-1.20.2\\examples\\streaming\\WordCount.txt"],
+            "env": {
+                "FLINK_CONF_DIR": "D:\\software\\flink\\flink-1.20.2-bin-scala_2.12\\flink-1.20.2\\conf"
+            },
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "CliFrontendITCase$TestingJob",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.cli.CliFrontendITCase$TestingJob",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "ClientTest$TestEager",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.program.ClientTest$TestEager",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "ClientTest$TestEntrypoint",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.program.ClientTest$TestEntrypoint",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "ClientTest$TestGetAccumulator",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.program.ClientTest$TestGetAccumulator",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "ClientTest$TestGetAllAccumulator",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.program.ClientTest$TestGetAllAccumulator",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "ClientTest$TestGetJobID",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.program.ClientTest$TestGetJobID",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "ClientTest$TestGetRuntime",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.program.ClientTest$TestGetRuntime",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "ClientTest$TestMultiExecute",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.program.ClientTest$TestMultiExecute",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "ClientTest$TestOptimizerPlan",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.program.ClientTest$TestOptimizerPlan",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "ExecutionPlanCreationTest$TestOptimizerPlan",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.program.ExecutionPlanCreationTest$TestOptimizerPlan",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "OptimizerPlanEnvironmentTest",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.program.OptimizerPlanEnvironmentTest",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "PackagedProgramUtilsPipelineTest$DataSetTestProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.program.PackagedProgramUtilsPipelineTest$DataSetTestProgram",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "PackagedProgramUtilsPipelineTest$DataStreamTestProgram",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.program.PackagedProgramUtilsPipelineTest$DataStreamTestProgram",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "BlockingJob",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.testjar.BlockingJob",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "ErrorHandlingSubmissionJob",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.testjar.ErrorHandlingSubmissionJob",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "FailingJob",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.testjar.FailingJob",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "ForbidConfigurationJob",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.testjar.ForbidConfigurationJob",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "JobWithExternalDependency",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.testjar.JobWithExternalDependency",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "MultiExecuteJob",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.testjar.MultiExecuteJob",
+            "projectName": "flink-clients"
+        },
+        {
+            "type": "java",
+            "name": "TestJob",
+            "request": "launch",
+            "mainClass": "org.apache.flink.client.testjar.TestJob",
+            "projectName": "flink-clients"
+        }
+    ]
+}

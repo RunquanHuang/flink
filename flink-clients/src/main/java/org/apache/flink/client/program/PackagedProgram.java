@@ -351,7 +351,6 @@ public class PackagedProgram implements AutoCloseable {
             throw new ProgramInvocationException(
                     "The class " + entryClass.getName() + " declares a non-public main method.");
         }
-
         try {
             mainMethod.invoke(null, (Object) args);
         } catch (IllegalArgumentException e) {

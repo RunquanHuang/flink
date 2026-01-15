@@ -1,0 +1,47 @@
+@startuml
+skinparam maxMessageSize 50
+' autoactivate on
+autonumber
+
+title flink run客户端生成jobgraph流程
+actor client
+
+
+client -> CliFrontend: 执行flink run,main(String[] args)
+
+
+CliFrontend -> CliFrontend:executeProgram(Configuration configuration, PackagedProgram program)
+CliFrontend -> PackagedProgram:invokeInteractiveModeForExecution()
+PackagedProgram -> PackagedProgram:callMainMethod(Class<?> entryClass, String[] args)
+note right of PackagedProgram
+反射调用main方法
+end note
+PackagedProgram -> application:main(String[] args)
+note right of StreamExecutionEnvironment
+生成streamgraph
+end note 
+StreamExecutionEnvironment -> StreamExecutionEnvironment:execute(StreamGraph streamGraph)
+StreamExecutionEnvironment -> StreamExecutionEnvironment:executeAsync(StreamGraph streamGraph)
+StreamExecutionEnvironment -> StreamExecutionEnvironment:getPipelineExecutor
+return PipelineExecutor
+StreamExecutionEnvironment -> PipelineExecutor:execute(Pipeline pipeline, Configuration configuration, ClassLoader userCodeClassloader)
+PipelineExecutor -> PipelineExecutorUtils:getJobGraph(Pipeline pipeline, Configuration configuration, ClassLoader userCodeClassloader)
+PipelineExecutorUtils -> ExecutionConfigAccessor:fromConfiguration(Configuration configuration)
+return ExecutionConfigAccessor
+PipelineExecutorUtils -> FlinkPipelineTranslationUtil:getJobGraph(ClassLoader userClassloader, Pipeline pipeline, Configuration optimizerConfiguration, int defaultParallelism)
+FlinkPipelineTranslationUtil -> FlinkPipelineTranslationUtil:getPipelineTranslator(ClassLoader userClassloader, Pipeline pipeline)
+return FlinkPipelineTranslator
+FlinkPipelineTranslationUtil -> FlinkPipelineTranslator:translateToJobGraph(Pipeline pipeline, Configuration optimizerConfiguration, int defaultParallelism)
+note right of FlinkPipelineTranslator
+根据pipeline类型，选择对应的翻译器
+FlinkPipelineTranslator的其中一个实现是StreamGraphTranslator
+end note
+FlinkPipelineTranslator -> StreamGraph:getJobGraph()
+StreamGraph -> StreamingJobGraphGenerator:createJobGraph(ClassLoader userClassLoader, StreamGraph streamGraph, @Nullable JobID jobID)
+note right of StreamingJobGraphGenerator
+JobGraph的创建过程
+end note
+StreamingJobGraphGenerator -> StreamingJobGraphGenerator:createJobGraph()
+return JobGraph
+
+@enduml

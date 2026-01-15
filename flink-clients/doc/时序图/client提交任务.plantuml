@@ -1,0 +1,60 @@
+@startuml
+skinparam maxMessageSize 50
+autoactivate on
+autonumber
+
+title flink run客户端流程，流处理模式
+actor client
+participant CliFrontend as CliFrontend
+participant PackagedProgram as PackagedProgram
+participant application as application
+participant StreamExecutionEnvironment as StreamExecutionEnvironment
+participant DataStream as DataStream
+
+
+client -> CliFrontend: 执行flink run,main(String[] args)
+
+CliFrontend -> CliFrontend:mainInternal(String[] args)
+CliFrontend -> CliFrontend:parseAndRun(String[] args)
+CliFrontend -> CliFrontend:run(String[] args)
+CliFrontend -> CliFrontend:getPackagedProgram(ProgramOptions programOptions, Configuration effectiveConfiguration)
+CliFrontend -> CliFrontend:buildProgram(ProgramOptions runOptions, Configuration configuration)
+CliFrontend -> PackagedProgram:builder.build()
+return PackagedProgram
+CliFrontend -> CliFrontend:executeProgram(Configuration configuration, PackagedProgram program)
+CliFrontend -> PackagedProgram:invokeInteractiveModeForExecution()
+PackagedProgram -> PackagedProgram:callMainMethod(Class<?> entryClass, String[] args)
+note right of PackagedProgram
+反射调用main方法
+end note
+PackagedProgram -> application:main(String[] args)
+note right of application
+flink api编程模型是source-transform-sink
+在main方法中定义相关的operator
+flink内部有若干个transformation基础定义
+例如OneInputTransformation、ReduceTransformation
+end note
+StreamExecutionEnvironment -> StreamExecutionEnvironment:创建source
+StreamExecutionEnvironment -> StreamExecutionEnvironment:创建transform
+StreamExecutionEnvironment -> StreamExecutionEnvironment:transform(String operatorName,TypeInformation<R> outTypeInfo,OneInputStreamOperator<T, R> operator)
+StreamExecutionEnvironment -> DataStream:doTransform(String operatorName, TypeInformation<R> outTypeInfo, StreamOperatorFactory<R> operatorFactory)
+DataStream --> StreamExecutionEnvironment:addOperator(resultTransform)
+StreamExecutionEnvironment -> StreamExecutionEnvironment:创建sink
+application -> StreamExecutionEnvironment:execute()
+StreamExecutionEnvironment -> StreamExecutionEnvironment:getStreamGraph()
+StreamExecutionEnvironment -> StreamExecutionEnvironment:execute(StreamGraph streamGraph)
+StreamExecutionEnvironment -> PipelineExecutor:execute(StreamGraph streamGraph, Configuration configuration, ClassLoader userCodeClassloader)
+PipelineExecutor ->PipelineExecutorUtils:getJobGraph(StreamGraph streamGraph, Configuration configuration, ClassLoader userCodeClassloader)
+return JobGraph
+PipelineExecutor -> ClientFactory:createClusterDescriptor(Configuration configuration)
+return ClusterDescriptor
+PipelineExecutor -> ClientFactory:getClusterId(Configuration configuration)
+PipelineExecutor -> ClusterDescriptor:retrieve(ClusterID clusterID)
+return ClusterClientProvider
+PipelineExecutor -> ClusterClientProvider:getClusterClient()
+return ClusterClient
+PipelineExecutor -> ClusterClient:submitJob(JobGraph jobGraph)
+return JobClient
+StreamExecutionEnvironment -> JobClient:getJobExecutionResult()
+return JobExecutionResult
+@enduml
