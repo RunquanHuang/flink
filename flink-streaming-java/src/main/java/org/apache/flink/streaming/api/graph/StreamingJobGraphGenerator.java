@@ -244,6 +244,7 @@ public class StreamingJobGraphGenerator {
         jobGraph.setJobType(streamGraph.getJobType());
         jobGraph.setDynamic(streamGraph.isDynamic());
 
+        // 从checkpoint配置中获取设置是否启用近似本地恢复模式，目前仅作为内部实验性功能
         jobGraph.enableApproximateLocalRecovery(
                 streamGraph.getCheckpointConfig().isApproximateLocalRecoveryEnabled());
 
@@ -258,8 +259,10 @@ public class StreamingJobGraphGenerator {
             legacyHashes.add(hasher.traverseStreamGraphAndGenerateHashes(streamGraph));
         }
 
+        // 链化操作符，分析并设置可以链化的操作符，减少任务间任务传输开销
         setChaining(hashes, legacyHashes);
 
+        // 动态图并行度设置
         if (jobGraph.isDynamic()) {
             setVertexParallelismsForDynamicGraphIfNecessary();
         }
@@ -269,17 +272,25 @@ public class StreamingJobGraphGenerator {
         // vertices and partition-reuse
         final Map<Integer, Map<StreamEdge, NonChainedOutput>> opIntermediateOutputs =
                 new HashMap<>();
+
+        // 设置所有操作符的非链化输出配置
         setAllOperatorNonChainedOutputsConfigs(opIntermediateOutputs);
+        // 设置所有顶点的非链化输出配置
         setAllVertexNonChainedOutputsConfigs(opIntermediateOutputs);
 
+        // 设置物理边，定义任务间数据流传输关系
         setPhysicalEdges();
 
+        // 标记支持并发执行尝试
         markSupportingConcurrentExecutionAttempts();
 
+        // 验证混合洗牌执行在批处理模式下是否有效
         validateHybridShuffleExecuteInBatchMode();
 
+        // 设置共享槽和协同位置
         setSlotSharingAndCoLocation();
 
+        // 设置管理内存比例
         setManagedMemoryFraction(
                 Collections.unmodifiableMap(jobVertices),
                 Collections.unmodifiableMap(vertexConfigs),
@@ -287,16 +298,20 @@ public class StreamingJobGraphGenerator {
                 id -> streamGraph.getStreamNode(id).getManagedMemoryOperatorScopeUseCaseWeights(),
                 id -> streamGraph.getStreamNode(id).getManagedMemorySlotScopeUseCases());
 
+        // 配置检查点
         configureCheckpointing();
 
+        // 设置保存点恢复设置
         jobGraph.setSavepointRestoreSettings(streamGraph.getSavepointRestoreSettings());
 
+        // 准备用户artifact条目
         final Map<String, DistributedCache.DistributedCacheEntry> distributedCacheEntries =
                 JobGraphUtils.prepareUserArtifactEntries(
                         streamGraph.getUserArtifacts().stream()
                                 .collect(Collectors.toMap(e -> e.f0, e -> e.f1)),
                         jobGraph.getJobID());
 
+        // 添加用户artifact条目
         for (Map.Entry<String, DistributedCache.DistributedCacheEntry> entry :
                 distributedCacheEntries.entrySet()) {
             jobGraph.addUserArtifact(entry.getKey(), entry.getValue());
@@ -304,20 +319,25 @@ public class StreamingJobGraphGenerator {
 
         // set the ExecutionConfig last when it has been finalized
         try {
+            // 设置作业执行配置
             jobGraph.setExecutionConfig(streamGraph.getExecutionConfig());
         } catch (IOException e) {
             throw new IllegalConfigurationException(
                     "Could not serialize the ExecutionConfig."
                             + "This indicates that non-serializable types (like custom serializers) were registered");
         }
+        // 设置作业配置
         jobGraph.setJobConfiguration(streamGraph.getJobConfiguration());
 
+        // 添加顶点索引前缀
         addVertexIndexPrefixInVertexName();
 
+        // 设置顶点描述
         setVertexDescription();
 
         // Wait for the serialization of operator coordinators and stream config.
         try {
+            // 触发所有操作符的序列化，并返回Future
             FutureUtils.combineAll(
                             vertexConfigs.values().stream()
                                     .map(

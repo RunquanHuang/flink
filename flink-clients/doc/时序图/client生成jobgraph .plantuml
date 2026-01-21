@@ -42,6 +42,30 @@ note right of StreamingJobGraphGenerator
 JobGraph的创建过程
 end note
 StreamingJobGraphGenerator -> StreamingJobGraphGenerator:createJobGraph()
-return JobGraph
+
+note right of StreamingJobGraphGenerator
+链化操作符，分析并设置可以链化的操作符，减少任务间任务传输开销
+end note
+StreamingJobGraphGenerator -> StreamingJobGraphGenerator:setChaining(hashes, legacyHashes)
+note right of StreamingJobGraphGenerator
+首先分析source节点的是否可以链化，如果可以则作为链化入口点，处理后续operator的链化
+source可链化条件：
+1. source节点出边为1
+
+end note
+StreamingJobGraphGenerator -> StreamingJobGraphGenerator:buildChainedInputsAndGetHeadInputs(hashes, legacyHashes)
+
+note right of StreamingJobGraphGenerator
+创建链化任务，将可以链化的operator创建为JobVertex，并设置其输入和输出
+非source算子的可链化条件为：
+1、当前算子下游的入边为1
+2、相同的slot共享组
+3、并行度相同
+4、检查当前节点和下游节点的链接策略
+5、分区器为ForwardPartitioner且交换模式不为StreamExchangeMode.BATCH
+5、非union操作
+end note
+StreamingJobGraphGenerator -> StreamingJobGraphGenerator:createChain(currentNodeId, chainIndex, chainInfo, chainEntryPoints)
+
 
 @enduml

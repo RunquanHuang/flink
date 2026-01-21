@@ -2252,8 +2252,7 @@ public class StreamExecutionEnvironment implements AutoCloseable {
             String sourceName) {
         return fromSource(source, timestampsAndWatermarks, sourceName, null);
     }
- 
-    
+
     /**
      * Adds a data {@link Source} to the environment to get a {@link DataStream}.
      *
